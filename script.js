@@ -1,55 +1,65 @@
-// Math.random method
+function getComputerChoice() {
+  const myComputerMove = ["rock", "paper", "scissors"];
+  const computerSelection =
+    myComputerMove[Math.floor(Math.random() * myComputerMove.length)];
+  return computerSelection;
+}
+
+const computerSelection = getComputerChoice();
+
+function getHumanChoice(
+  humanSelection = prompt("Select an option Rock,paper, or scissors"),
+) {
+  {
+    const humanBattlemoves = ["rock", "paper", "scissors"];
+    if (humanSelection === null) {
+      return "cancel";
+    } else if (humanSelection) {
+      return humanSelection.toLocaleLowerCase();
+    } else if (humanSelection !== "") {
+      return "empty pleae  enter a value";
+    } else if (humanSelection !== humanBattlemoves) {
+      return "Wrong value try again";
+    }
+  }
+}
+const humanSelection = getHumanChoice();
+
 let humanScore = 0;
 let computerScore = 0;
-function computerBattleMove() {
-  const battleMove = ["rock", "paper", "scissors"];
-  const computerselection = Math.floor(Math.random() * battleMove.length);
 
-  const randomSelection = battleMove[computerselection];
-  return randomSelection;
-}
-const element = document.getElementById("target");
-element.textContent = computerBattleMove();
-
-function playerBattleMove() {
-  const humanSelection = prompt("Select an option (Rock,paper,scissors)");
-  return humanSelection;
-}
-
-function playRound() {
-  let computerResults = computerBattleMove();
-  let humanbattleMove = playerBattleMove();
-
-  if (humanbattleMove === null) {
-    return "Try again";
-  }
-  humanSelection = humanSelection.lower();
-  //   computer wins below here
-  if (humanbattleMove === "rock" && computerResults === "paper") {
-    computerScore += 1;
-    return "computer wins!";
-  } else if (humanbattleMove === "scissors" && computerResults === "rock") {
-    computerScore += 1;
-    return "computer wins!";
-  } else if (humanbattleMove === "paper" && computerResults === "scissors") {
-    computerScore += 1;
-    return "computer wins!";
-  }
-
-  //   player wins below
-  else if (humanbattleMove === "paper" && computerResults === "rock") {
+function playROund(
+  humanChoice = humanSelection,
+  computerChoice = computerSelection,
+) {
+  if (humanChoice == computerChoice) {
+    return "tie";
+  } else if (humanChoice == "paper" && computerChoice == "rock") {
     humanScore += 1;
-    return "human wins!";
-  } else if (humanbattleMove === "rock" && computerResults === "scissors") {
+    return "You Won!";
+  } else if (humanChoice == "rock" && computerChoice == "scissors") {
     humanScore += 1;
-    return "human wins!";
-  } else if (humanbattleMove === "scissors" && computerResults === "paper") {
+    return "You Won!";
+  } else if (humanChoice == "scissors" && computerChoice == "paper") {
     humanScore += 1;
-    return "human wins!";
+    return "You Won!";
   } else {
-    computerScore += 1;
-    return "computer wins, this is not an option!";
+    return "computer wins!";
   }
 }
 
-console.log(playRound());
+function gameplay() {
+  for (let i = 0; i < 5; i++) {
+    playROund();
+  }
+
+  if (humanScore > computerScore) {
+    return "Human wins";
+  } else if (computerScore > humanScore) {
+    return "computer wins";
+  } else {
+    return "tie";
+  }
+}
+
+console.log(gameplay());
